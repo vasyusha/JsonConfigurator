@@ -4,9 +4,11 @@
   <img src="docs/images/stack.svg" alt="Windows x64 · .NET 10 · Пресеты 1.3 · C++20 · WPF">
 </p>
 <p align="center">
-  <a href="docs/INSTALL.md"><img src="docs/images/install.svg" alt="Установка на Windows x64"></a>
+  <a href="https://github.com/vasyusha/JsonConfigurator/releases/download/v1.0.0-beta.1/JsonConfigurator-win-x64.zip"><img src="docs/images/install.svg" alt="Скачать JsonConfigurator v1.0.0-beta.1 для Windows x64">></a>
 </p>
 <p align="center">
+  <a href="https://github.com/vasyusha/JsonConfigurator/releases/tag/v1.0.0-beta.1">v1.0.0-beta.1</a> ·
+  <a href="docs/INSTALL.md">Установка</a> ·
   <a href="#demo">Демонстрация</a> ·
   <a href="#start">Быстрый старт</a> ·
   <a href="#presets">Пресеты</a> ·
@@ -34,7 +36,7 @@
 ## Быстрый старт
 
 1. Установите .NET Desktop Runtime 10 x64 и Visual C++ Redistributable v14 x64 по [инструкции для Windows](docs/INSTALL.md).
-2. Если у вас только исходники, [соберите архив](#build). Распакуйте весь `JsonConfigurator-win-x64.zip` и запустите `JsonConfigurator.exe`.
+2. [Скачайте ZIP для Windows x64](https://github.com/vasyusha/JsonConfigurator/releases/download/v1.0.0-beta.1/JsonConfigurator-win-x64.zip) или [соберите архив](#build). Распакуйте весь `JsonConfigurator-win-x64.zip` и запустите `JsonConfigurator.exe`.
 3. Нажмите **Пресеты…** и выберите [InspectionPlan.json](Presets/InspectionPlan.json) из папки `Presets` рядом с программой.
 4. Сохраните [демонстрационный документ](examples/InspectionPlan.sample.json) из репозитория и загрузите его через **Открыть JSON**. Повторите [пример](#demo) и сохраните копию через **Ctrl+Shift+S**.
 
