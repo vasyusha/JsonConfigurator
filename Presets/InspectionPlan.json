@@ -1,0 +1,230 @@
+{
+  "title": "План контроля",
+  "type": "object",
+  "required": [
+    "sections"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/section"
+      },
+      "x-ui": {
+        "uniqueBy": {
+          "path": "/code",
+          "message": "Код раздела повторяется."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": [
+        "code",
+        "title",
+        "tasks"
+      ],
+      "properties": {
+        "code": {
+          "title": "Код",
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "title": "Название раздела",
+          "type": "string",
+          "minLength": 1
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "title": "Название категории",
+            "minLength": 1
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/test"
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/test"
+          }
+        }
+      }
+    },
+    "test": {
+      "type": "object",
+      "required": [
+        "property",
+        "mode"
+      ],
+      "properties": {
+        "property": {
+          "type": "string",
+          "title": "Свойство",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "title": "Условие",
+          "enum": [
+            "Заполнено",
+            "Пусто",
+            "Равно"
+          ]
+        },
+        "expected": {
+          "type": "string",
+          "title": "Ожидаемое значение",
+          "minLength": 1,
+          "x-ui": {
+            "visibleWhen": [
+              "eq",
+              [
+                "field",
+                "mode"
+              ],
+              "Равно"
+            ],
+            "requiredWhen": [
+              "eq",
+              [
+                "field",
+                "mode"
+              ],
+              "Равно"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "x-ui": {
+    "version": "1.3",
+    "editor": "tableInspector",
+    "id": "example.inspection",
+    "navigation": {
+      "label": "Разделы",
+      "source": {
+        "scope": "root",
+        "path": "/sections"
+      },
+      "key": "/code",
+      "title": "/title",
+      "search": [
+        "/code",
+        "/title"
+      ],
+      "createDialog": "section",
+      "addText": "＋ Создать раздел",
+      "emptyText": "Создайте раздел или измените поиск",
+      "confirmDelete": true
+    },
+    "collections": [
+      {
+        "title": "Категории",
+        "source": {
+          "scope": "navigationItem",
+          "path": "/tags"
+        },
+        "addText": "＋ Категория",
+        "omitEmpty": true
+      }
+    ],
+    "tables": [
+      {
+        "id": "tasks",
+        "title": "Проверки",
+        "source": {
+          "scope": "navigationItem",
+          "path": "/tasks"
+        },
+        "columns": [
+          {
+            "field": "/property",
+            "label": "Свойство"
+          },
+          {
+            "field": "/mode",
+            "label": "Условие"
+          },
+          {
+            "field": "/expected",
+            "label": "Значение"
+          }
+        ],
+        "createDialog": "tasks",
+        "addText": "＋ Добавить проверку",
+        "emptyText": "Добавьте проверку",
+        "omitEmpty": false
+      },
+      {
+        "id": "criteria",
+        "title": "Фильтры",
+        "source": {
+          "scope": "navigationItem",
+          "path": "/criteria"
+        },
+        "columns": [
+          {
+            "field": "/property",
+            "label": "Свойство"
+          },
+          {
+            "field": "/mode",
+            "label": "Условие"
+          },
+          {
+            "field": "/expected",
+            "label": "Значение"
+          }
+        ],
+        "createDialog": "criteria",
+        "addText": "＋ Добавить фильтр",
+        "emptyText": "Добавьте фильтр",
+        "omitEmpty": true
+      }
+    ],
+    "dialogs": {
+      "section": {
+        "title": "Новый раздел",
+        "fields": [
+          "/code",
+          "/title"
+        ],
+        "confirmText": "Создать раздел"
+      },
+      "tasks": {
+        "title": "Добавить проверку",
+        "fields": [
+          "/property",
+          "/mode",
+          "/expected"
+        ],
+        "confirmText": "Добавить проверку"
+      },
+      "criteria": {
+        "title": "Добавить фильтр",
+        "fields": [
+          "/property",
+          "/mode",
+          "/expected"
+        ],
+        "confirmText": "Добавить фильтр"
+      }
+    },
+    "inspector": {
+      "commitMode": "live"
+    }
+  }
+}

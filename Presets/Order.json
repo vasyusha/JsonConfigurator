@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Расчёт заказа",
+  "type": "object",
+  "x-ui": {
+    "version": "1.2",
+    "editor": "form",
+    "id": "example.order",
+    "checks": [
+      {
+        "assert": [
+          "le",
+          [
+            "field",
+            "total"
+          ],
+          [
+            "field",
+            "limit"
+          ]
+        ],
+        "message": "Стоимость заказа превышает бюджет.",
+        "target": "limit"
+      },
+      {
+        "when": [
+          "field",
+          "delivery"
+        ],
+        "assert": [
+          "gt",
+          [
+            "field",
+            "qty"
+          ],
+          1
+        ],
+        "message": "Доставка доступна от двух товаров.",
+        "target": "qty"
+      }
+    ]
+  },
+  "additionalProperties": false,
+  "required": [
+    "qty",
+    "price",
+    "total",
+    "limit",
+    "delivery"
+  ],
+  "properties": {
+    "qty": {
+      "title": "Количество",
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "price": {
+      "title": "Цена",
+      "type": "integer",
+      "minimum": 0,
+      "default": 100
+    },
+    "total": {
+      "title": "Стоимость",
+      "type": "integer",
+      "x-ui": {
+        "compute": [
+          "mul",
+          [
+            "field",
+            "qty"
+          ],
+          [
+            "field",
+            "price"
+          ]
+        ]
+      }
+    },
+    "limit": {
+      "title": "Бюджет",
+      "type": "integer",
+      "default": 500
+    },
+    "delivery": {
+      "title": "Доставка",
+      "type": "boolean"
+    },
+    "address": {
+      "title": "Адрес",
+      "type": "string",
+      "minLength": 1,
+      "x-ui": {
+        "visibleWhen": [
+          "field",
+          "delivery"
+        ],
+        "requiredWhen": [
+          "field",
+          "delivery"
+        ]
+      }
+    }
+  }
+}

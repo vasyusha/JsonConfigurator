@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="JsonConfigurator.UI/JsonConfigurator.UI.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="JsonConfigurator.Core/JsonConfigurator.Core.vcxproj" Id="1fb87e80-1365-473b-b8a4-d1a535f91141" />
+  <Project Path="JsonConfigurator.Interop/JsonConfigurator.Interop.vcxproj" Id="9e1e8e12-420c-5bfd-5d10-debc611009a8" />
+</Solution>

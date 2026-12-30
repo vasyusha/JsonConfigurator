@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWPF>true</UseWPF>
+
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<Platforms>x64</Platforms>
+		<PlatformTarget>x64</PlatformTarget>
+
+		<AssemblyName>JsonConfigurator</AssemblyName>
+        <PathMap Condition="'$(Configuration)'=='Release'">$(MSBuildProjectDirectory)=/_/JsonConfigurator.UI</PathMap>
+		<RootNamespace>JsonConfigurator.UI</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\JsonConfigurator.Interop\JsonConfigurator.Interop.vcxproj" />
+	</ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\docs\AI_PRESETS.md" Link="AI_PRESETS.md"
+                 CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+        <Content Include="..\Presets\*.json" Link="Presets\%(Filename)%(Extension)"
+                 CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+</Project>
